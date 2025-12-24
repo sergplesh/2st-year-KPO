@@ -1,0 +1,480 @@
+﻿/* Основные стили */
+:root {
+    --primary-color: #4361ee;
+    --primary-hover: #3a56d4;
+    --danger-color: #f72525;
+    --danger-hover: #d11a1a;
+    --success-color: #4cc9f0;
+    --success-hover: #3ab7e0;
+    --text-color: #333;
+    --light-gray: #f8f9fa;
+    --border-color: #ddd;
+    --sidebar-width: 280px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-color);
+    background-color: #f5f7fa;
+    line-height: 1.6;
+}
+
+/* Контейнер приложения */
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Боковое меню */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: #2b2d42;
+    color: white;
+    padding: 20px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+    .sidebar-header h2 {
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .sidebar-header i {
+        font-size: 16px;
+    }
+
+/* Основное содержимое */
+.main-content {
+    flex: 1;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px 0 0 0;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+    .main-header h1 {
+        font-size: 24px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+.task-stats {
+    display: flex;
+    gap: 15px;
+    font-size: 14px;
+    color: #666;
+}
+
+/* Кнопки */
+.btn-primary, .btn-success, .btn-danger {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+    .btn-primary:hover {
+        background-color: var(--primary-hover);
+    }
+
+.btn-success {
+    background-color: var(--success-color);
+    color: white;
+}
+
+    .btn-success:hover {
+        background-color: var(--success-hover);
+    }
+
+.btn-danger {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+    .btn-danger:hover {
+        background-color: var(--danger-hover);
+    }
+
+/* Форма категории */
+.category-form {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+    .category-form input {
+        width: 100%;
+        padding: 8px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 4px;
+        background-color: rgba(255, 255, 255, 0.05);
+        color: white;
+        margin-bottom: 10px;
+    }
+
+        .category-form input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+/* Список категорий */
+.category-list {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.category-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 4px;
+    margin-bottom: 5px;
+    transition: all 0.2s;
+}
+
+    .category-item:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+
+.category-actions {
+    display: flex;
+    gap: 5px;
+}
+
+/* Форма задачи */
+.task-controls {
+    margin-bottom: 25px;
+}
+
+.task-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+    .task-form input, .task-form select {
+        flex: 1;
+        padding: 10px 15px;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        font-size: 14px;
+    }
+
+    .task-form button {
+        flex-shrink: 0;
+    }
+
+/* Фильтры задач */
+.task-filters {
+    display: flex;
+    gap: 10px;
+}
+
+.filter-btn {
+    padding: 6px 12px;
+    border: 1px solid var(--border-color);
+    background-color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s;
+}
+
+    .filter-btn.active {
+        background-color: var(--primary-color);
+        color: white;
+        border-color: var(--primary-color);
+    }
+
+/* Таблица задач */
+.task-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .task-table th {
+        text-align: left;
+        padding: 12px 15px;
+        background-color: var(--light-gray);
+        font-weight: 500;
+        font-size: 14px;
+    }
+
+    .task-table td {
+        padding: 12px 15px;
+        border-bottom: 1px solid var(--border-color);
+        vertical-align: middle;
+    }
+
+.task-status {
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+    .task-status.completed {
+        background-color: var(--success-color);
+        border-color: var(--success-color);
+        color: white;
+    }
+
+.task-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Модальное окно */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 20px;
+    cursor: pointer;
+    color: #666;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+    }
+
+    .main-content {
+        border-radius: 0;
+    }
+
+    .task-form {
+        flex-direction: column;
+    }
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-content {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.task-filters {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.filter-btn {
+    padding: 6px 12px;
+    border: 1px solid var(--border-color);
+    background-color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s;
+}
+
+.filter-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.filter-btn:hover:not(.active) {
+    background-color: var(--light-gray);
+}
+
+/* Стили для модального окна категории (аналогичны стилям для задач) */
+#edit-category-modal .modal-content {
+    max-width: 400px;
+}
+
+#edit-category-modal .form-group {
+    margin-bottom: 15px;
+}
+
+    #edit-category-modal .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 500;
+    }
+
+    #edit-category-modal .form-group input {
+        width: 100%;
+        padding: 8px 12px;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+    }
+
+#edit-category-modal .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Ограничиваем ширину основного контента */
+.main-content {
+    flex: 1;
+    min-width: 0; /* Важно для корректной работы flex-элементов */
+    overflow: hidden; /* Скрываем выходящий за пределы контент */
+}
+
+/* Стили для текста в таблице задач */
+.task-table td {
+    max-width: 200px; /* Ограничиваем ширину ячеек */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Стили для списка категорий */
+.category-item span {
+    display: inline-block;
+    max-width: 150px; /* Ограничиваем ширину названия категории */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+/* Гарантируем, что сайдбар останется фиксированной ширины */
+.sidebar {
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
+    max-width: var(--sidebar-width);
+    flex-shrink: 0;
+}
+
+/* Форма добавления категории */
+.category-form input {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Модальные окна */
+.modal-content {
+    max-width: 90%;
+    width: 500px;
+}
+
+#auth-modal .modal-content {
+    max-width: 400px;
+}
+
+.auth-form {
+    padding: 15px 0;
+}
+
+.auth-tab {
+    padding: 8px 15px;
+    background: #f0f0f0;
+    border: none;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+    .auth-tab.active {
+        background: var(--primary-color);
+        color: white;
+    }
+
+.user-panel {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+#username-display {
+    font-weight: 500;
+}
