@@ -1,0 +1,217 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+table {
+    border: 1px solid black;
+}
+
+td, th {
+    padding: 5px;
+    border-collapse: collapse;
+    border: solid;
+}
+
+th {
+    background: #caebf2;
+}
+
+
+
+
+
+/* wwwroot/css/site.css */
+/* Add these styles to your existing file */
+
+/* Style for status badges */
+.badge {
+    padding: 0.35em 0.65em;
+    font-size: 0.75em;
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
+    border-radius: 0.25rem;
+}
+
+/* Style for overdue assignments */
+.overdue {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+/* Style for completed assignments */
+.completed {
+    text-decoration: line-through;
+    color: #6c757d;
+}
+
+/* Style for assignment table */
+.table-assignments {
+    width: 100%;
+    margin-bottom: 1rem;
+    color: #212529;
+}
+
+    .table-assignments th,
+    .table-assignments td {
+        padding: 0.75rem;
+        vertical-align: top;
+        border-top: 1px solid #dee2e6;
+    }
+
+    .table-assignments thead th {
+        vertical-align: bottom;
+        border-bottom: 2px solid #dee2e6;
+    }
+
+    .table-assignments tbody + tbody {
+        border-top: 2px solid #dee2e6;
+    }
+
+
+
+
+
+
+
+
+
+/* wwwroot/css/site.css */
+/* Status badges */
+.badge-bg-secondary {
+    background-color: #6c757d;
+}
+
+.badge-bg-warning {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.badge-bg-success {
+    background-color: #198754;
+}
+
+/* Overdue assignments */
+.table-danger {
+    background-color: rgba(220, 53, 69, 0.1);
+}
+
+/* Status dropdown */
+.btn-group {
+    display: inline-flex;
+}
+
+
+
+
+/* wwwroot/css/site.css */
+/* Фильтры */
+.filter-container {
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+}
+
+.status-filter {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.status-badge {
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+    .status-badge:hover {
+        opacity: 0.8;
+        transform: scale(1.05);
+    }
+
+.active-filter {
+    box-shadow: 0 0 0 2px #0d6efd;
+}
+
+
+/* Добавим в site.css */
+/*.sorting-buttons .btn {
+    margin-right: 5px;
+    margin-bottom: 5px;
+}
+
+.sorting-active {
+    font-weight: bold;
+    box-shadow: 0 0 0 2px #0d6efd;
+}*/
+
+
+
+/* Custom styles */
+.table-danger {
+    background-color: rgba(220, 53, 69, 0.1);
+}
+
+.badge {
+    font-size: 0.9em;
+    padding: 0.35em 0.65em;
+    min-width: 80px;
+    display: inline-block;
+    text-align: center;
+}
+
+.dropdown-toggle::after {
+    margin-left: 0.5em;
+}
+
+.card {
+    margin-bottom: 1.5rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.form-check-label {
+    cursor: pointer;
+    user-select: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .btn-group {
+        flex-wrap: wrap;
+    }
+
+        .btn-group .btn {
+            margin-bottom: 0.25rem;
+        }
+}
